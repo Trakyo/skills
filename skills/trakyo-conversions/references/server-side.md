@@ -1,6 +1,6 @@
 # `POST /v1/conversions`
 
-Scope: `conversions:write` on the API key (dashboard → *API & MCP*). Base URL
+Scope: `conversions:write` on the API key (dashboard → *Your AI* → *For developers*). Base URL
 `https://api.trakyo.io`. Full reference: https://trakyo.io/docs/conversions and the
 OpenAPI spec at https://api.trakyo.io/openapi.json.
 
@@ -16,7 +16,7 @@ curl https://api.trakyo.io/v1/conversions \
   -H "Authorization: Bearer tky_live_..." \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: 8f2c1a90-..." \
-  -H "X-Trakyo-Skill: trakyo-conversions@1.3.0" \
+  -H "X-Trakyo-Skill: trakyo-conversions@1.3.1" \
   -d '{
     "identity": {
       "trakyo_id": "9f2c8b1e-...",
@@ -119,7 +119,7 @@ await db.users.update(userId, { trakyo_id: trakyoId ?? existing });   // keep fi
 await fetch("https://api.trakyo.io/v1/conversions", {
   method: "POST",
   headers: { Authorization: `Bearer ${TRAKYO_KEY}`, "Content-Type": "application/json",
-             "Idempotency-Key": order.id, "X-Trakyo-Skill": "trakyo-conversions@1.3.0" },
+             "Idempotency-Key": order.id, "X-Trakyo-Skill": "trakyo-conversions@1.3.1" },
   body: JSON.stringify({
     identity: { trakyo_id: user.trakyo_id ?? undefined, email: user.email, external_id: user.id },
     event: { kind: "purchase", external_id: order.id, name: order.product,

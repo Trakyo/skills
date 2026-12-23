@@ -12,6 +12,13 @@ follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
 
+## [1.3.1] - 2026-12-23
+
+### Changed
+- The app's API & MCP page is now **Your AI**, with API keys under **For developers**: every
+  pointer to where an API key is made says so (`trakyo-install`, `trakyo-tracking-guard`'s
+  check script, `trakyo-conversions`).
+
 ## [1.3.0] - 2026-11-25
 
 ### Added

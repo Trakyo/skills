@@ -19,7 +19,7 @@
  * no dependencies, so it can run in any CI step without an install.
  */
 
-const VERSION = "1.3.0"; // keep equal to metadata.version in SKILL.md
+const VERSION = "1.3.1"; // keep equal to metadata.version in SKILL.md
 
 // Why these numbers:
 //  - 15 s per request: a page that needs longer to answer has a problem this
@@ -273,7 +273,7 @@ async function apiVerify(url) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const hint = res.status === 401 || res.status === 403
-      ? " (the key must have scope links:read; dashboard → API & MCP)"
+      ? " (the key must have scope links:read; dashboard → Your AI → For developers)"
       : "";
     throw new Error(`setup/verify ${res.status}: ${body?.error?.code || ""} ${body?.error?.message || ""}${hint}`.trim());
   }

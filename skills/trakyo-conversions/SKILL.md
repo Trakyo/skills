@@ -4,7 +4,7 @@ description: "Report purchases, signups, bookings and webinar attendance to Trak
 license: MIT
 metadata:
   author: trakyo
-  version: "1.3.0"
+  version: "1.3.1"
   docs: https://trakyo.io/docs/conversions
 ---
 
