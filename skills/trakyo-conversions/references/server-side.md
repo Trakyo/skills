@@ -16,12 +16,12 @@ curl https://api.trakyo.io/v1/conversions \
   -H "Authorization: Bearer tky_live_..." \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: 8f2c1a90-..." \
-  -H "X-Trakyo-Skill: trakyo-conversions@1.3.1" \
+  -H "X-Trakyo-Skill: trakyo-conversions@1.4.0" \
   -d '{
     "identity": {
       "trakyo_id": "9f2c8b1e-...",
       "email": "buyer@example.com",
-      "external_id": "crm-14931"
+      "external_id": "usr_14931"
     },
     "event": {
       "kind": "purchase",
@@ -37,8 +37,11 @@ curl https://api.trakyo.io/v1/conversions \
 
 ### `identity`
 
-At least one of `trakyo_id`, `click_id`, `email`, `phone`. Match order when several
-are present: email → phone → fingerprint → click.
+At least one of `trakyo_id`, `click_id`, `email`, `phone`, `external_id`. Match order
+when several are present: email → external_id → phone → fingerprint → click. When the
+`external_id` already names a person the other keys do not match (a changed email,
+another app user on the same browser), the conversion goes on the `external_id`'s
+person and nothing is merged (`identity.result: kept`).
 
 | Field | Match key | Carries attribution | Notes |
 |---|---|---|---|
@@ -47,14 +50,15 @@ are present: email → phone → fingerprint → click.
 | `email` | yes (highest) | only if already a known lead with a tracked click | |
 | `phone` | yes | same | **E.164 only** (`+14155550123`). |
 | `name` | no | no | |
-| `external_id` | **no** | **no** | Your CRM id, stored for reference. |
+| `external_id` | yes (after email) | once linked to a visitor | Your app's user id for this person (per person, never a shared id). |
 
 ### `event`
 
 | Field | Required | Notes |
 |---|---|---|
-| `kind` | yes | `purchase`, `signup`, `booking`, `attendance` (a webinar or event attended, live or on replay: no `value`, not reversible, deduplicated among attendance events only). |
-| `external_id` | yes | Your order / invoice / registration id. Dedupe key and reversal handle. |
+| `kind` | yes | `purchase`, `paid` (a paid invoice or renewal), `signup`, `booking`, `attendance` (a webinar or event attended, live or on replay: no `value`, not reversible, deduplicated among attendance events only), and the SaaS stages `trial_started`, `activated`, `churned` (no `value`, never revenue). |
+| `external_id` | yes | Your order / invoice / registration id. Dedupe key and reversal handle. For `paid`, each payment's own invoice id; the subscription id only for the three stages. |
+| `reason` | no | Why, in your words: the churn reason on `churned`. |
 | `name` | no, but send it | Form name for signups; label for purchases. |
 | `value` | purchases | Decimal string, `> 0`. Or send `conversion_id` of a saved Custom Conversion and omit `value`. |
 | `currency` | no | ISO-4217, default `USD`. Crypto is rejected (`unsupported_currency`): convert first. |
@@ -119,7 +123,7 @@ await db.users.update(userId, { trakyo_id: trakyoId ?? existing });   // keep fi
 await fetch("https://api.trakyo.io/v1/conversions", {
   method: "POST",
   headers: { Authorization: `Bearer ${TRAKYO_KEY}`, "Content-Type": "application/json",
-             "Idempotency-Key": order.id, "X-Trakyo-Skill": "trakyo-conversions@1.3.1" },
+             "Idempotency-Key": order.id, "X-Trakyo-Skill": "trakyo-conversions@1.4.0" },
   body: JSON.stringify({
     identity: { trakyo_id: user.trakyo_id ?? undefined, email: user.email, external_id: user.id },
     event: { kind: "purchase", external_id: order.id, name: order.product,

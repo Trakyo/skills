@@ -12,6 +12,20 @@ follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
 
+## [1.4.0] - 2026-12-24
+
+### Changed
+- `trakyo-conversions`: `identity.external_id` is now a match key: your app's user id
+  for the person, linked to a visitor by `POST /v1/identify` or an earlier conversion
+  with `trakyo_id`. Send a per-person id, never a team or company id. When it already
+  names a person the other keys do not match, the conversion goes on that person and
+  nothing is merged (`identity.result: kept`).
+
+### Added
+- `trakyo-conversions`: the SaaS kinds `paid`, `trial_started`, `activated` and
+  `churned`, and the optional `reason`. Each `paid` needs its own invoice id; the
+  subscription id is only for the three stages.
+
 ## [1.3.1] - 2026-12-23
 
 ### Changed

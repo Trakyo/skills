@@ -4,14 +4,14 @@ description: "Report purchases, signups, bookings and webinar attendance to Trak
 license: MIT
 metadata:
   author: trakyo
-  version: "1.3.1"
+  version: "1.4.0"
   docs: https://trakyo.io/docs/conversions
 ---
 
 # Send conversions to Trakyo
 
-A conversion is a `purchase`, `signup`, `booking` or `attendance` that your system
-knows about.
+A conversion is a `purchase`, `paid`, `signup`, `booking` or `attendance`, or a SaaS
+stage (`trial_started`, `activated`, `churned`), that your system knows about.
 There are two ways to report it:
 
 | Where the outcome is known | Use |
@@ -33,8 +33,12 @@ apex-scoped cookie named `trakyo_id`, and `localStorage`. It is the **visitor** 
   highest-precedence match keys) but carry no journey. An email-only conversion
   whose buyer was never a known lead opens a brand-new lead with no history and is
   reported under **Other**. The request still returns `201`; nothing fails.
-- `identity.external_id` is your CRM id. Stored for reference only. Not a match
-  key, not attribution. Do not send it *instead of* `trakyo_id`.
+- `identity.external_id` is **your app's user id** for this person (stable per
+  person, never a team or company id). It is a match key: once it has been linked
+  to a visitor (`POST /v1/identify` at signup, or an earlier conversion that also
+  carried `trakyo_id`), a conversion keyed on it alone attributes. Until then it
+  identifies the person but carries no journey. Placeholders (`0`, `guest`,
+  `undefined`) are refused with `422 blocked_identifier`.
 
 Send `trakyo_id` **and** the email together whenever you have both: email merges the
 conversion into the person's history, `trakyo_id` supplies the attribution.
@@ -117,7 +121,8 @@ right reported every sale under "Other".
 | Reasonable assumption | What actually happens |
 |---|---|
 | An email identifies the buyer, so the sale is attributed | Email identifies the *person*, not the *journey*. A buyer who was never a known lead opens a new lead with no history, and the sale lands under "Other". The response is still `201`. |
-| `identity.external_id` is an identifier, so it matches | It is stored for reference only: not a match key, not attribution. `event.external_id` is the one that dedupes. |
+| `identity.external_id` is just stored | It is a match key (your app's user id): a company or team id shared by several buyers would join them. Send a per-person id. `event.external_id` is the one that dedupes. |
+| A renewal can reuse the subscription id | `paid` is revenue and shares the revenue dedupe namespace: send each payment's own invoice id, or the renewal replays the first payment. The subscription id is for `trial_started`, `activated` and `churned`. |
 | A `201` means it worked | A `201` means it was stored. Only `attribution.status` says whether it was credited; log it from the first call. |
 | Numbers are numbers | Money is a decimal **string** (`"997.00"`). A float is rejected, and a crypto currency code is rejected (`unsupported_currency`); convert at your settlement rate first. |
 | Old orders can be backfilled | `occurred_at` must be within the last 30 days. Older history is a data import, not a conversion. |
