@@ -1,11 +1,11 @@
 ---
 name: trakyo-install
-description: "Install the Trakyo tracking tag on a website correctly, or audit an existing install: the exact tag shape (blocking, in <head>, once, from the account's tracking host), the redirect and URL rules that keep trakyo_id alive, booking and form embeds, a per-platform table (Next.js, Vite/Lovable/v0, Webflow, Framer, WordPress, Shopify, GTM) and verification with scripts/check-install.mjs or POST /v1/setup/verify. Use whenever the user mentions Trakyo, trakyo.js, latest.js or a go.<domain> tracking host, asks to \"install the tracking script\" or \"set up attribution\", or says tracking \"isn't working\", \"stopped working\", bookings reset, or sales show under \"Other\", even when they never say \"install\". For reporting purchases or signups from a backend or thank-you page use trakyo-conversions instead; for reviewing changes to a site that is already tracked use trakyo-tracking-guard."
+description: "Install the Trakyo tracking tag on a website correctly, or audit an existing install: the exact tag shape (blocking, in <head>, once, from the account's tracking host), the redirect and URL rules that keep trakyo_id alive, booking and form embeds, a per-platform table (Next.js, Vite/Lovable/v0, Webflow, Framer, WordPress, Shopify, GTM) and verification with scripts/check-install.mjs, npx trakyo verify or POST /v1/setup/verify. Use whenever the user mentions Trakyo, trakyo.js, latest.js or a go.<domain> tracking host, asks to \"install the tracking script\", or says tracking \"isn't working\", \"stopped working\", bookings reset, or sales show under \"Other\", even when they never say \"install\". For reporting purchases or signups from a backend or thank-you page use trakyo-conversions instead; for reviewing changes to a site that is already tracked use trakyo-tracking-guard; for attribution from nothing, with no account or key yet, use trakyo-setup."
 license: MIT
 compatibility: Any agent that reads SKILL.md. scripts/check-install.mjs needs Node.js 18+ (built-in fetch) and network access to the site under test and to api.trakyo.io; it writes no files and reads no environment variable other than TRAKYO_API_KEY.
 metadata:
   author: trakyo
-  version: "1.4.0"
+  version: "1.5.0"
   docs: https://trakyo.io/docs
 ---
 
@@ -23,6 +23,11 @@ installs are the right tag in the wrong shape.
 
 Ask for the account's **tracking host** (Trakyo dashboard → *Custom Domains*; it looks
 like `go.customer.com`). If there is none yet, `trakyo.link` works as a fallback.
+
+No account and no key yet? `npx trakyo init` makes a free test workspace in one command: it
+writes `TRAKYO_API_KEY` to `.env` and prints the tracking host to use below. In a React, Next.js
+or other JavaScript app, `npm install @trakyo/analytics` injects the same tag from code. The
+server SDK is `npm install trakyo`.
 
 The tag is exactly this, with HOST substituted:
 
@@ -138,6 +143,9 @@ and no redirect or URL-cleanup you touched drops the query string.
 
 ## 8. Verify on the live site
 
+Quickest first look: `npx trakyo verify --url https://www.customer.com/` prints the page check and
+the next steps (localhost works too; it then checks visits only).
+
 Run the bundled check against every funnel URL (Node 18+, no dependencies; it
 fetches only the URLs you pass and, with a key, `api.trakyo.io`):
 
@@ -150,12 +158,13 @@ node scripts/check-install.mjs https://www.customer.com/ --host go.customer.com 
 
 `--help` documents every flag, the exit codes (0 pass, 1 critical finding, 2 fetch
 or usage error) and `--json` for a machine-readable report. The same endpoint by
-hand, with an API key that has `links:read` (dashboard → *Your AI* → *For developers*):
+hand, with an API key that has `links:read` (dashboard → *Your AI* → *For developers*, or the key
+`npx trakyo init` wrote to `.env`):
 
 ```bash
 curl -s https://api.trakyo.io/v1/setup/verify \
   -H "Authorization: Bearer tky_live_..." -H "Content-Type: application/json" \
-  -H "X-Trakyo-Skill: trakyo-install@1.4.0" \
+  -H "X-Trakyo-Skill: trakyo-install@1.5.0" \
   -d '{"url":"https://www.customer.com/"}'
 ```
 

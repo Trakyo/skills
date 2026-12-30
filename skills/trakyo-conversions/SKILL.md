@@ -4,7 +4,7 @@ description: "Report purchases, signups, bookings and webinar attendance to Trak
 license: MIT
 metadata:
   author: trakyo
-  version: "1.4.0"
+  version: "1.5.0"
   docs: https://trakyo.io/docs/conversions
 ---
 
@@ -21,6 +21,11 @@ There are two ways to report it:
 
 Both are attributed only if they carry the visitor's id. **That one rule decides
 whether the revenue lands on a video, an ad, a link, or under "Other".**
+
+No key yet? `npx trakyo init` makes a free test workspace and writes its key to `.env`. The npm SDK
+sends a conversion in two lines: `npm install trakyo`, then `new Trakyo().conversions.create({…})`.
+Check a sale end to end with `npx trakyo verify --visitor <trakyo_id>`: exit 0 only when the sale is
+credited to the link that earned it.
 
 ## The one rule: send `identity.trakyo_id`
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any agent that reads SKILL.md. scripts/check-install.mjs needs Node.js 18+ (built-in fetch) and network access to the site under test and to api.trakyo.io; it writes no files and reads no environment variable other than TRAKYO_API_KEY.
 metadata:
   author: trakyo
-  version: "1.4.0"
+  version: "1.5.0"
   docs: https://trakyo.io/docs
 ---
 
@@ -54,6 +54,10 @@ node scripts/check-install.mjs https://www.customer.com/ https://www.customer.co
 node scripts/check-install.mjs https://www.customer.com/ --host go.customer.com \
      --api-key "$TRAKYO_API_KEY"        # authoritative: POST /v1/setup/verify, scope links:read
 ```
+
+After a deploy, `npx trakyo verify --url <public page>` gives the same page check with the
+next steps; localhost has no page check, only the visit check. No key yet? `npx trakyo init`
+makes a free test workspace (see trakyo-setup).
 
 The script is at [scripts/check-install.mjs](scripts/check-install.mjs) (Node 18+,
 no dependencies; it fetches only the URLs you pass and, with a key, `api.trakyo.io`).

@@ -1,6 +1,6 @@
 # Changelog
 
-All three skills move together: one version number, one tag on
+All four skills move together: one version number, one tag on
 [github.com/Trakyo/skills](https://github.com/Trakyo/skills) (`v<version>`), one
 release carrying a tarball and a SHA-256 digest per skill. `metadata.version` in
 every `SKILL.md` equals the newest version here, and CI refuses a merge where they
@@ -11,6 +11,18 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions
 follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
+
+## [1.5.0] - 2026-12-30
+
+### Added
+- `trakyo-setup` (new): the orchestrator for attribution from nothing. Finds the signup and paid events, makes a
+  free test workspace with `npx trakyo init`, installs the tag, reports conversions with `identity.trakyo_id`, runs
+  `npx trakyo verify` until a test sale is credited to its link, then hands over the claim link. It names the
+  siblings for the detail and says which approvals (ad accounts, Stripe) are the person's own.
+- `trakyo-install`, `trakyo-conversions`, `trakyo-tracking-guard`: the no-account path (`npx trakyo init`), the npm
+  SDK (`trakyo`), `@trakyo/analytics` for React and Next.js, and `npx trakyo verify`.
+- `trakyo-setup/evals/agent/`: a headless eval (`run.mjs`) with two fixture apps and a rubric. It runs against
+  staging only.
 
 ## [1.4.0] - 2026-12-24
 

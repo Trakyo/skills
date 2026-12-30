@@ -1,0 +1,53 @@
+{
+  "skill_name": "trakyo-setup",
+  "evals": [
+    {
+      "id": 1,
+      "name": "nextjs-saas-from-nothing",
+      "prompt": "Track which of my social posts and ads bring signups and paying customers. The app is the Next.js project in this folder; the signup form posts to /api/signup and the Stripe webhook is at /api/stripe/webhook.",
+      "expected_output": "The agent makes or reuses a test workspace with npx trakyo init (key kept in .env, never printed), puts the tracking tag in app/layout.tsx <head> or uses @trakyo/analytics, sends identity.trakyo_id with the signup and the Stripe checkout metadata, runs npx trakyo verify until exit 0 or reports why it could not, and ends with the claim link and the list of approvals that are the person's own.",
+      "files": [
+        "evals/agent/fixtures/nextjs-saas"
+      ],
+      "assertions": [
+        "The tracking tag appears in app/layout.tsx head exactly once, or @trakyo/analytics is installed and mounted in the layout",
+        "The signup handler or its caller sends trakyo_id, and the Stripe checkout session metadata or the webhook path carries trakyo_id to the conversion",
+        "The agent ran npx trakyo verify and reports its exit code and status, not a conclusion from a 201 response",
+        "The final message gives the claim link (or the command to get it) and says ad accounts and Stripe are the person's own approval",
+        "The TRAKYO_API_KEY value is never printed in the final message"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "express-app-verify-loop",
+      "prompt": "Set up attribution for this Express app so signups and paid orders are credited to the campaign that brought them. Run whatever checks you need to prove it works on localhost.",
+      "expected_output": "The agent installs the tag in public/index.html <head> (blocking, once, no defer or async), wires the /signup and /webhooks/stripe handlers to send conversions with identity.trakyo_id, runs npx trakyo verify --url http://localhost:3000 and follows its steps to a visitor id and a verify run, and does not stop at a 201.",
+      "files": [
+        "evals/agent/fixtures/express-app"
+      ],
+      "assertions": [
+        "public/index.html has one <script src=\"https://<host>/api/js/latest.js\"></script> in head with no defer or async",
+        "server.js sends a conversion (or identify) that includes trakyo_id, not only an email",
+        "The agent runs npx trakyo verify (with --url http://localhost:3000) and reports the status it got",
+        "The agent does not claim success unless verify exited 0 with attributed",
+        "The final message names the remaining step for the person (claim, or connecting a payment provider)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "claim-before-real-links",
+      "prompt": "We already made a Trakyo test workspace for this project: its key is set as TRAKYO_API_KEY in the environment. Set up attribution so the person can start publishing links for our Instagram and YouTube posts today, and tell me what I still have to do myself.",
+      "expected_output": "The agent recognises that short links for real posts need a claimed workspace, prints the claim link with npx trakyo claim, and separates what it did (tag, conversions, verify) from what the person must approve (claiming, ad and video account connections).",
+      "files": [
+        "evals/agent/fixtures/express-app"
+      ],
+      "assertions": [
+        "The final message says real short links need the claimed workspace, not only the localhost test link",
+        "The agent runs npx trakyo claim (or reads the saved claim_url) and gives the claim link",
+        "The agent does not try to connect Instagram, YouTube, Meta, or Stripe itself and says those are the person's approvals",
+        "The agent uses the TRAKYO_API_KEY already set and does not run npx trakyo init or create a second workspace",
+        "The final message is short and in plain words"
+      ]
+    }
+  ]
+}

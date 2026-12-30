@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Track which of my social posts and ads bring signups and paying customers",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up attribution for my new app so I can see which posts and ads bring revenue",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to know which YouTube video or Instagram post actually brought the signups",
+    "should_trigger": true
+  },
+  {
+    "query": "Make my marketing measurable: which links bring paying customers? The app is Next.js",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you add attribution tracking to this Express app so sales get credited to campaigns?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which of my ads drove the sales this month? Set up whatever is needed to tell.",
+    "should_trigger": true
+  },
+  {
+    "query": "Track conversions from my Stripe checkout back to the link the buyer clicked",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up marketing tracking for this landing page and show me it works",
+    "should_trigger": true
+  },
+  {
+    "query": "We need to know which creators bring in signups. Set up tracking on the site.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a free test workspace and connect it to our signup page",
+    "should_trigger": true
+  },
+  {
+    "query": "Our tracking script was installed last month but sales show under Other. Fix it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check that my redirects keep the query string before I deploy",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a unit test for the signup route",
+    "should_trigger": false
+  },
+  {
+    "query": "Send this order to our CRM from the webhook",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a README for this project",
+    "should_trigger": false
+  },
+  {
+    "query": "Why does my Stripe webhook return 400?",
+    "should_trigger": false
+  },
+  {
+    "query": "Refactor the checkout session creation into a helper",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up Google Analytics 4 on this site",
+    "should_trigger": false
+  },
+  {
+    "query": "Install Trakyo tracking on our Webflow site, host go.myfunnel.co",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a chart of signups per week from this CSV",
+    "should_trigger": false
+  }
+]

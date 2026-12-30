@@ -6,12 +6,13 @@ keep it working, and send conversions that are actually attributed.
 
 | Skill | Use it when |
 |---|---|
+| [`trakyo-setup`](trakyo-setup/SKILL.md) | Setting up attribution from nothing: "which posts and ads bring signups and revenue". Makes a test workspace with `npx trakyo init`, installs the tag, reports conversions, proves one test sale with `npx trakyo verify`, then hands over the claim link. |
 | [`trakyo-install`](trakyo-install/SKILL.md) | Installing the tag on a site, or auditing an install that "isn't working". The exact tag shape, parameter forwarding, embeds, per-platform notes, verification with `scripts/check-install.mjs` and `POST /v1/setup/verify`. |
 | [`trakyo-conversions`](trakyo-conversions/SKILL.md) | Sending purchases / signups / bookings / webinar attendance from a backend or thank-you page. The `identity.trakyo_id` rule, the attribution block, batch, reversals. |
 | [`trakyo-tracking-guard`](trakyo-tracking-guard/SKILL.md) | Any change to a site that is already tracked. The six silent breakages, the pre-deploy check script, the `AGENTS.md` section to drop into the project. |
 
-Each description ends with which sibling to use instead, so an agent holding all
-three picks the right one.
+Each description names which sibling to use instead, so an agent holding all
+four picks the right one.
 
 ## Install
 
@@ -19,7 +20,7 @@ three picks the right one.
 npx skills add Trakyo/skills                      # from the GitHub repo, pick interactively
 npx skills add Trakyo/skills --skill trakyo-install -a claude-code
 npx skills add https://trakyo.io                  # from the domain, digest-verified against the release
-claude plugin marketplace add Trakyo/skills       # Claude Code plugin: all three skills
+claude plugin marketplace add Trakyo/skills       # Claude Code plugin: all four skills
 claude plugin install trakyo@trakyo
 ```
 
@@ -74,8 +75,9 @@ Report a security concern to security@trakyo.io
 
 ```
 skills/
-  CHANGELOG.md                      # one version for all three skills; tags on the public repo
+  CHANGELOG.md                      # one version for all four skills; tags on the public repo
   .claude-plugin/                   # Claude Code plugin + marketplace manifests (same version)
+  trakyo-setup/                     # the orchestrator; evals/agent/ is the headless eval
   trakyo-install/
     SKILL.md
     references/checks.md            # the eight finding codes, same as the API
@@ -114,7 +116,7 @@ never travelled the redirect chain it was meant to test.
 
 ## Versioning
 
-`skills/CHANGELOG.md` holds one version for all three skills. Every merge to `main`
+`skills/CHANGELOG.md` holds one version for all four skills. Every merge to `main`
 that changes a skill bumps it; the publish workflow tags the public repo
 `v<version>` and attaches one tarball plus a SHA-256 digest per skill to a GitHub
 release, together with `index.json`, the discovery index that trakyo.io serves.

@@ -1,7 +1,7 @@
 {
   "name": "trakyo",
-  "version": "1.4.0",
-  "description": "Install Trakyo tracking correctly, keep it working through code changes, and send conversions that are attributed. Three skills: trakyo-install, trakyo-tracking-guard, trakyo-conversions.",
+  "version": "1.5.0",
+  "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed.",
   "author": {
     "name": "Trakyo",
     "email": "support@trakyo.io",
