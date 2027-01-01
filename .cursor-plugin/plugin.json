@@ -1,0 +1,31 @@
+{
+  "name": "trakyo",
+  "displayName": "Trakyo",
+  "version": "1.6.0",
+  "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed.",
+  "author": {
+    "name": "Trakyo",
+    "email": "support@trakyo.io"
+  },
+  "publisher": "Trakyo",
+  "homepage": "https://trakyo.io/docs/install/agents",
+  "repository": "https://github.com/Trakyo/skills",
+  "license": "MIT",
+  "logo": "assets/icon.svg",
+  "keywords": [
+    "trakyo",
+    "attribution",
+    "tracking",
+    "analytics",
+    "conversions",
+    "youtube"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "analytics",
+    "attribution",
+    "marketing",
+    "conversions"
+  ],
+  "skills": "./skills/"
+}

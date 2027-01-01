@@ -24,6 +24,11 @@ claude plugin marketplace add Trakyo/skills       # Claude Code plugin: all four
 claude plugin install trakyo@trakyo
 ```
 
+- **Cursor:** install `trakyo` from the Cursor Marketplace, or add `Trakyo/skills` as a plugin marketplace.
+- **Codex / ChatGPT:** `codex plugin marketplace add Trakyo/skills`, then install `trakyo` from the plugin list.
+
+Cursor and Codex also connect Trakyo's MCP server (`https://mcp.trakyo.io/mcp`, sign in with your Trakyo account).
+
 The domain install reads [`trakyo.io/.well-known/agent-skills/index.json`](https://trakyo.io/.well-known/agent-skills/index.json)
 (the [Agent Skills discovery index](https://github.com/cloudflare/agent-skills-discovery-rfc)),
 which names each skill's release tarball and its SHA-256 digest; the CLI refuses a
@@ -77,6 +82,10 @@ Report a security concern to security@trakyo.io
 skills/
   CHANGELOG.md                      # one version for all four skills; tags on the public repo
   .claude-plugin/                   # Claude Code plugin + marketplace manifests (same version)
+  .cursor-plugin/                   # Cursor plugin + marketplace manifests (same version)
+  plugin.json, mcp.json             # Codex / Agent Plugins manifest and the remote MCP server
+  .agents/plugins/marketplace.json  # Codex marketplace
+  assets/icon.svg                   # square icon for the Cursor and Codex listings
   trakyo-setup/                     # the orchestrator; evals/agent/ is the headless eval
   trakyo-install/
     SKILL.md

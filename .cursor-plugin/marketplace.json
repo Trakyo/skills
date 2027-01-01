@@ -1,0 +1,17 @@
+{
+  "name": "trakyo",
+  "owner": {
+    "name": "Trakyo",
+    "email": "support@trakyo.io"
+  },
+  "metadata": {
+    "description": "Trakyo's agent skills: set up attribution from nothing, install the tracking tag, guard it through deploys, report attributed conversions."
+  },
+  "plugins": [
+    {
+      "name": "trakyo",
+      "source": "./",
+      "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed."
+    }
+  ]
+}

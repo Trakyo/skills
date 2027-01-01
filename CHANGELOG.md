@@ -12,6 +12,20 @@ follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
 
+## [1.6.0] - 2027-01-01
+
+### Added
+- Plugin manifests for Cursor and Codex/ChatGPT beside the Claude Code ones. `.cursor-plugin/plugin.json` and
+  `.cursor-plugin/marketplace.json` (Cursor's schema); a root `plugin.json` in the Agent Plugins format with
+  `extensions.com.openai` listing fields (OpenAI's schema); a root `mcp.json` pointing at Trakyo's remote MCP server
+  (`https://mcp.trakyo.io/mcp`, OAuth); `.agents/plugins/marketplace.json` for `codex plugin marketplace add`.
+- `assets/icon.svg`: a square mark (the circle-and-cross of the Trakyo logo) for the Codex and Cursor listings.
+- README: install lines for Cursor and Codex.
+
+### Changed
+- Version 1.6.0 everywhere the number appears: the four `SKILL.md` files, the `check-install.mjs` `VERSION`
+  constant and its `X-Trakyo-Skill` examples, and the Claude Code manifests.
+
 ## [1.5.0] - 2026-12-30
 
 ### Added

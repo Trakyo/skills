@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Trakyo's agent skills: set up attribution from nothing, install the tracking tag, guard it through deploys, report attributed conversions.",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "plugins": [
     {
       "name": "trakyo",
       "source": "./",
       "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed.",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": {
         "name": "Trakyo",
         "email": "support@trakyo.io",
