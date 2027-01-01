@@ -45,7 +45,8 @@ Only the pre-deploy check needs a runtime: Node 18+, no dependencies
 Read this before installing from any source, including this one.
 
 - **No skill fetches instructions at runtime.** Everything an agent reads is in
-  this repository; nothing is loaded from a URL while the skill runs.
+  this repository; nothing is loaded from a URL while the skill runs. (`trakyo-setup`'s test installs
+  the `playwright` npm package and its Chromium, from the npm registry and Playwright's download host.)
 - **One script, and here is exactly what it does.** `scripts/check-install.mjs`
   performs HTTP GETs against the URLs you pass on its command line (and the
   redirect targets they lead to), and, only when an API key is given, a
@@ -58,13 +59,20 @@ Read this before installing from any source, including this one.
   requests per release. The header carries nothing about you.
 - **The `curl` examples** in the skills send only the JSON shown to
   `api.trakyo.io`, plus `X-Trakyo-Skill: <skill>@<version>`, the same adoption
-  count as above. An API key with the scope named next to each example
+  count as above. One more, in `trakyo-setup`'s test: a POST to your own app's
+  signup route on this computer (`localhost`), with the address
+  `trakyo-test@example.com`, which runs your app's real signup code (at most
+  three tries; a test purchase only when every payment key is a test key). An API key with the scope named next to each example
   (`links:read` for verify, `conversions:write` for conversions) is enough; do
   not use a wider one.
 - **What the skills change in your project** is limited to what the task names:
   the tag in your HTML or layout, redirects and URL handling, forms and checkout
-  links, conversion calls in your backend, and an `AGENTS.md` section. They never
-  touch credentials, CI secrets or deployment configuration.
+  links, conversion calls in your backend, and an `AGENTS.md` section.
+  `trakyo-setup` also starts your dev server, adds `playwright` as a dev dependency and downloads its
+  Chromium to open its test link (and stops the server when done), and `npx trakyo init` saves a test
+  workspace's key (`TRAKYO_API_KEY`) to `.env` (git-ignored). Before the test signup it reads your `.env`
+  for live services (a production database, a mail sender, webhooks, live payment keys, checking only key
+  prefixes, never printing a value) and asks you first when it finds one. They never touch CI secrets or deployment configuration.
 - **Audit it yourself**: the script is under 400 lines of dependency-free JavaScript.
   `skills.sh` shows third-party audit results per skill once they run.
 

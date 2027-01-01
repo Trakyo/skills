@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "trakyo",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed.",
   "author": {
     "name": "Trakyo",

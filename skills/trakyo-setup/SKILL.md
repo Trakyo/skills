@@ -2,10 +2,10 @@
 name: trakyo-setup
 description: "Set up attribution from nothing, end to end, for a website or app: find out which social posts, videos, ads and links bring signups and paying customers, and prove it with a test sale before you stop. Use whenever someone asks to set up attribution or marketing tracking, wants to know which posts, videos, ads or links bring signups and revenue, wants sales or signups tracked back to a campaign, or wants a new app's marketing measured, even without naming a tool. It creates a free test workspace (npx trakyo init), installs the tag, reports conversions, runs npx trakyo verify until one sale is credited to the right source, then gives the person a claim link. For a tag that is already installed and misbehaving use trakyo-install; to keep an installed site safe through deploys use trakyo-tracking-guard; for the server-side conversion details use trakyo-conversions."
 license: MIT
-compatibility: Needs Node.js 20+ and npm to run npx trakyo, and network access to api.trakyo.io. Works with any agent that can read files and run commands.
+compatibility: Needs Node.js 20+ and npm to run npx trakyo; network access to api.trakyo.io, the tracking and short-link hosts it prints, the npm registry and Playwright's browser download; and a local dev server for the test. Works with any agent that can read files and run commands.
 metadata:
   author: trakyo
-  version: "1.6.0"
+  version: "1.7.0"
   docs: https://trakyo.io/docs/sdk
 ---
 
@@ -66,23 +66,49 @@ whether revenue lands on a source:
   payments on that user still attribute.
 - Use a stable `event.external_id` (the order or signup id) so retries do not count twice.
 
-## 5. Prove it with a test sale
+## 5. Prove it with a test signup
 
-```bash
-npx trakyo verify --url http://localhost:3000
-```
+Do the whole test yourself, **on this computer only: the app's local dev server, and a test workspace
+key** (`tky_test_…`, from `npx trakyo init`). With a live key (`tky_live_…`), ask the person first: a
+test would land in their real data. Ask the person for any step below you cannot run here.
 
-The command runs three steps and prints what to do next:
+**Before you post anything to the app**, read its `.env` for where a signup goes: a production database,
+a real mail or SMS sender, a Slack, CRM or webhook URL. If any is live, ask the person first. Check only
+the prefix of each key (`sk_test_`, `sk_live_`); never print a key's value. If you cannot tell, ask.
 
-1. The page check (skipped for localhost; the server cannot fetch it). For a public URL
-   it reports missing or broken tags with the exact fix.
-2. A test link to the page. Open it in a browser, read `window.trakyo_id` in the browser
-   console, then do a test signup or purchase in the app in that same browser.
-3. `npx trakyo verify --url http://localhost:3000 --visitor <that id>` reports where the
-   visitor stands. Run it again after each change until it exits `0`.
+1. **Start the app** on this computer, in the background (`npm run dev`, or its `start` script), and
+   note the port it prints; `3000` below is an example.
+2. **Open a test link in a browser you drive.** Once: `npm install --save-dev playwright` (this adds
+   Playwright to the app's `package.json`; tell the person, or remove it when done) and
+   `npx playwright install chromium`. Then:
 
-If Playwright is installed in the project, `verify` opens the link itself and reads the id.
-The test sale still has to happen, because only a real conversion can be credited.
+   ```bash
+   npx trakyo verify --url http://localhost:3000
+   ```
+
+   It makes a test link to the page, opens it in headless Chromium as an ordinary Chrome (Trakyo
+   treats a browser that says "HeadlessChrome" as a bot), and prints the visitor id
+   (`window.trakyo_id`). Without Playwright, open the printed link with any browser tool you have,
+   with a normal user agent, and read `window.trakyo_id` on the page.
+3. **Make a test signup yourself, through the app's own signup route,** carrying that visitor id the
+   way the browser would: as the `trakyo_id` cookie and, when the form has one, its hidden
+   `trakyo_id` field. Send the body the route really reads. For a form:
+
+   ```bash
+   curl -X POST http://localhost:3000/signup -H "Cookie: trakyo_id=<id>" \
+     --data-urlencode "email=trakyo-test@example.com" --data-urlencode "trakyo_id=<id>"
+   ```
+
+   (`--data-urlencode`, so nothing in the value is changed on the way.) Use
+   `trakyo-test@example.com`: no mail to it reaches a person, and the test is credited through the
+   visitor id. **A test
+   purchase** only when every payment key the app uses is a test one (`sk_test_…`, a sandbox);
+   with a live payment key, test the signup only, or ask first.
+4. `npx trakyo verify --url http://localhost:3000 --visitor <that id>` reports where the visitor
+   stands. Fix what its `next_step` says and repeat until it exits `0`. Never switch off a check
+   to get there (a webhook signature, CSRF, auth); after three tries, stop and tell the person
+   what `verify` still says.
+5. **Stop the dev server** you started.
 
 Exit codes, and what to do:
 
@@ -126,7 +152,7 @@ Once claimed, use the same key:
   tools: links, leads, conversions, `check_setup_journey`). Use it if the client supports
   MCP; the CLI is the fallback.
 
-Send skill-driven API calls with the header `X-Trakyo-Skill: trakyo-setup@1.6.0`.
+Send skill-driven API calls with the header `X-Trakyo-Skill: trakyo-setup@1.7.0`.
 
 ## Done means
 

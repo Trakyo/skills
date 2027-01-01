@@ -13,6 +13,21 @@ follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
 
+## [1.7.0] - 2027-01-01
+
+### Changed
+- `trakyo-setup` step 5: the agent does the whole test itself. It starts the app, opens the test link in a
+  browser it drives (Playwright through `npx trakyo verify`, as an ordinary Chrome: Trakyo treats a browser that
+  says HeadlessChrome as a bot), makes the test signup or purchase through the app's own route with the visitor
+  id as the browser would send it, then runs `verify --visitor` until it exits 0. A person is asked only when
+  a step cannot run. Only against the local dev server and a test workspace key (a live key: ask first); a
+  signup with `trakyo-test@example.com` (a purchase only with test payment keys), no check switched off, at most
+  three tries. Before posting it reads `.env` for live services (checking key prefixes only, never printing a
+  value) and asks first when it finds one; it tells you it added `playwright`, and stops the dev server at the
+  end. Found by the agent eval: both agents stopped and handed the test to a person.
+- `trakyo-conversions` server reference: the API address is `process.env.TRAKYO_BASE_URL ?? "https://api.trakyo.io"`
+  in the example and in the base-URL note, so the same code reaches a test environment when one is set.
+
 ## [1.6.0] - 2027-01-01
 
 ### Added
