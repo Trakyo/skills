@@ -1,0 +1,20 @@
+{
+  "name": "trakyo",
+  "interface": {
+    "displayName": "Trakyo"
+  },
+  "plugins": [
+    {
+      "name": "trakyo",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

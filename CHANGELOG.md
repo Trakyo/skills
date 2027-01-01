@@ -4,13 +4,29 @@ All four skills move together: one version number, one tag on
 [github.com/Trakyo/skills](https://github.com/Trakyo/skills) (`v<version>`), one
 release carrying a tarball and a SHA-256 digest per skill. `metadata.version` in
 every `SKILL.md` equals the newest version here, and CI refuses a merge where they
-differ. A change to any `skills/<name>/` file needs a new version; the publish
-workflow refuses to sync content under an existing tag.
+differ. A change to any published file (a skill, a plugin manifest, `mcp.json` or
+the icon; anything but README, LICENSE and this file) needs a new version; the
+publish workflow refuses to sync it under an existing tag.
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions
 follow [SemVer](https://semver.org/): a change that makes an agent do something
 different on the same prompt is minor, a wording or reference fix is patch, a
 removed skill or renamed script flag is major.
+
+## [1.6.0] - 2027-01-01
+
+### Added
+- Plugin manifests for Cursor and Codex/ChatGPT beside the Claude Code ones: `.cursor-plugin/` (Cursor's plugin and
+  marketplace schema), a root `plugin.json` in the Agent Plugins format with the `extensions.com.openai` listing
+  fields, and `.agents/plugins/marketplace.json`.
+- `mcp.json`: Trakyo's remote MCP server (`https://mcp.trakyo.io/mcp`, sign in with your Trakyo account) for
+  plugin hosts that connect MCP servers.
+- `assets/icon.png`: the square Trakyo mark for those listings.
+
+### Changed
+- Version 1.6.0 everywhere the number appears: the four `SKILL.md` files, the `check-install.mjs` `VERSION`
+  constant and its `X-Trakyo-Skill` examples, and the Claude Code manifests. The skills' content is otherwise
+  unchanged.
 
 ## [1.5.0] - 2026-12-30
 

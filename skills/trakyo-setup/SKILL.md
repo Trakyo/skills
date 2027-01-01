@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 20+ and npm to run npx trakyo, and network access to api.trakyo.io. Works with any agent that can read files and run commands.
 metadata:
   author: trakyo
-  version: "1.5.0"
+  version: "1.6.0"
   docs: https://trakyo.io/docs/sdk
 ---
 
@@ -126,7 +126,7 @@ Once claimed, use the same key:
   tools: links, leads, conversions, `check_setup_journey`). Use it if the client supports
   MCP; the CLI is the fallback.
 
-Send skill-driven API calls with the header `X-Trakyo-Skill: trakyo-setup@1.5.0`.
+Send skill-driven API calls with the header `X-Trakyo-Skill: trakyo-setup@1.6.0`.
 
 ## Done means
 

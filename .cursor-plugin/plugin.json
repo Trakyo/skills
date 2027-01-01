@@ -1,0 +1,22 @@
+{
+  "name": "trakyo",
+  "version": "1.6.0",
+  "description": "Attribution your AI agent can set up: which link, post or ad earned each signup and sale. Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions.",
+  "author": {
+    "name": "Trakyo",
+    "email": "support@trakyo.io"
+  },
+  "homepage": "https://trakyo.io/docs/install/agents",
+  "repository": "https://github.com/Trakyo/skills",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "trakyo",
+    "attribution",
+    "tracking",
+    "analytics",
+    "conversions",
+    "youtube"
+  ],
+  "skills": "./skills/"
+}

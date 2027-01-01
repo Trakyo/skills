@@ -77,6 +77,10 @@ Report a security concern to security@trakyo.io
 skills/
   CHANGELOG.md                      # one version for all four skills; tags on the public repo
   .claude-plugin/                   # Claude Code plugin + marketplace manifests (same version)
+  .cursor-plugin/                   # Cursor plugin + marketplace manifests (same version)
+  .agents/plugins/marketplace.json  # Codex marketplace
+  plugin.json, mcp.json             # Agent Plugins manifest (Codex/ChatGPT listing) and the remote MCP server
+  assets/icon.png                   # the square mark for the Cursor and Codex listings
   trakyo-setup/                     # the orchestrator; evals/agent/ is the headless eval
   trakyo-install/
     SKILL.md
@@ -117,7 +121,8 @@ never travelled the redirect chain it was meant to test.
 ## Versioning
 
 `skills/CHANGELOG.md` holds one version for all four skills. Every merge to `main`
-that changes a skill bumps it; the publish workflow tags the public repo
+that changes a published file (a skill, a plugin manifest, `mcp.json` or the icon;
+anything but README, LICENSE and CHANGELOG) bumps it; the publish workflow tags the public repo
 `v<version>` and attaches one tarball plus a SHA-256 digest per skill to a GitHub
 release, together with `index.json`, the discovery index that trakyo.io serves.
 `metadata.version` in each `SKILL.md`, the `VERSION` constant in the script, the

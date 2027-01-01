@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "trakyo",
+  "version": "1.6.0",
+  "description": "Four skills: trakyo-setup, trakyo-install, trakyo-tracking-guard, trakyo-conversions. Set up attribution from nothing, install the tracking tag correctly and keep it working through deploys, and send conversions that are attributed.",
+  "author": {
+    "name": "Trakyo",
+    "email": "support@trakyo.io",
+    "url": "https://trakyo.io"
+  },
+  "homepage": "https://trakyo.io/docs/install/agents",
+  "repository": "https://github.com/Trakyo/skills",
+  "license": "MIT",
+  "keywords": [
+    "trakyo",
+    "attribution",
+    "tracking",
+    "analytics",
+    "conversions",
+    "youtube"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Trakyo",
+        "shortDescription": "Attribution your AI agent can set up: which link, post or ad earned each signup and sale.",
+        "longDescription": "Set up Trakyo attribution, install the tracking tag, keep it working through deploys, and send attributed signups and sales. Connects to Trakyo's MCP server at https://mcp.trakyo.io/mcp (sign in with your Trakyo account).",
+        "developerName": "Trakyo",
+        "category": "Productivity",
+        "websiteURL": "https://trakyo.io",
+        "privacyPolicyURL": "https://trakyo.io/privacy/",
+        "termsOfServiceURL": "https://trakyo.io/terms/",
+        "defaultPrompt": [
+          "Set up attribution for my site so I can see which posts bring signups.",
+          "Check that the Trakyo tag is installed correctly on my site.",
+          "Send this signup to Trakyo so it is credited to the right link."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
